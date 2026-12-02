@@ -11,6 +11,12 @@ npm run dev
 
 Mở http://localhost:5183. Trang `#style` là Style guide.
 
+## Xem trực tuyến
+
+https://thutuat7-dev.github.io/hanh-trinh-brandstorm/
+
+Cập nhật bản trên mạng: `npm run deploy` (build rồi đẩy thư mục `dist` lên nhánh `gh-pages`).
+
 ## Tiến độ
 
 - [x] Bước 1: Design system và Style guide
