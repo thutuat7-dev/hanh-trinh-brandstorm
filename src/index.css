@@ -1,0 +1,75 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Section 3.2 tokens, stored as RGB triplets so Tailwind alpha works. */
+:root {
+  --paper: 242 236 223;      /* #F2ECDF */
+  --paper-deep: 231 222 203; /* #E7DECB */
+  --paper-edge: 214 203 179; /* #D6CBB3 */
+  --ink: 42 39 36;           /* #2A2724 */
+  --ink-soft: 94 87 78;      /* #5E574E */
+  --indigo: 47 75 124;       /* #2F4B7C */
+  --cinnabar: 176 57 43;     /* #B0392B */
+  --willow: 126 143 94;      /* #7E8F5E */
+  --lotus: 226 169 161;      /* #E2A9A1 */
+  --ochre: 217 181 102;      /* #D9B566 */
+  --mist: 175 188 203;       /* #AFBCCB */
+  --persimmon: 201 100 59;   /* #C9643B */
+  --wash-opacity: 1;
+  color-scheme: light;
+}
+
+/* "Đêm trăng" dark mode (P2), wired now so tokens stay honest. */
+:root[data-theme='dark'] {
+  --paper: 30 34 41;
+  --paper-deep: 39 44 53;
+  --paper-edge: 62 68 80;
+  --ink: 233 226 211;
+  --ink-soft: 180 172 157;
+  --indigo: 143 168 214;
+  --cinnabar: 224 122 107;
+  --willow: 168 186 132;
+  --lotus: 236 190 183;
+  --ochre: 232 202 132;
+  --mist: 196 207 220;
+  --persimmon: 222 132 94;
+  --wash-opacity: .7;
+  color-scheme: dark;
+}
+
+@layer base {
+  html { background: rgb(var(--paper)); }
+  body {
+    @apply bg-paper text-ink font-ui text-16 antialiased;
+    min-height: 100vh;
+  }
+  h1, h2, h3 { text-wrap: balance; }
+  ::selection { background: rgb(var(--lotus) / .45); }
+  :focus-visible {
+    outline: 1px solid rgb(var(--indigo));
+    outline-offset: 3px;
+    box-shadow: 0 0 0 5px rgb(var(--paper)), 0 0 0 6px rgb(var(--indigo));
+  }
+}
+
+@layer components {
+  .label { @apply font-mono text-11 uppercase tracking-label text-ink-soft; }
+  .hand-note { @apply font-hand text-20 text-cinnabar inline-block; transform: rotate(-3deg); }
+  .wash { opacity: var(--wash-opacity); }
+  :root[data-theme='dark'] .wash { mix-blend-mode: screen; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+
+@keyframes seal {
+  from { transform: scale(1.15); opacity: 0; }
+  to { transform: scale(1); opacity: .92; }
+}
+
+@keyframes pagein {
+  from { opacity: 0; clip-path: circle(30% at 50% 40%); }
+  to { opacity: 1; clip-path: circle(150% at 50% 40%); }
+}
