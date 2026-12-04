@@ -1,4 +1,4 @@
-# Hành Trình · Brandstorm 2027
+# Brandstorm 2027
 
 A product showcase website styled like an East Asian watercolor travel journal.
 ## Chạy trên máy
