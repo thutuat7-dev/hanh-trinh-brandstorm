@@ -1,7 +1,6 @@
 # Hành Trình · Brandstorm 2027
 
-Web quản lý dự án cho team 3 người thi L'Oréal Brandstorm 2027, phong cách sổ hành trình màu nước phương Đông.
-
+A product showcase website styled like an East Asian watercolor travel journal.
 ## Chạy trên máy
 
 ```bash
